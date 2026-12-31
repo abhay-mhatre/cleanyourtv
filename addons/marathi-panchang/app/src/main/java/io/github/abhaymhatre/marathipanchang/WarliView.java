@@ -25,10 +25,11 @@ final class WarliView extends View {
     private final City city;
     private final ZonedDateTime fixed;
     private final Typeface font;
-    private final Holidays holidays;
+    private Holidays holidays;
     private Scene scene;
     private Canvas canvas;
     private int chalk, gold, ground, driftX, driftY;
+    private boolean running;
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             update();
@@ -53,11 +54,18 @@ final class WarliView extends View {
     }
 
     void start() {
+        running = true;
         handler.removeCallbacks(tick);
         tick.run();
+        if (fixed == null) HolidayStore.refreshIfDue(getContext(), () -> handler.post(() -> {
+            if (!running) return;
+            holidays = HolidayStore.load(getContext());
+            update();
+        }));
     }
 
     void stop() {
+        running = false;
         handler.removeCallbacksAndMessages(null);
     }
 

@@ -41,6 +41,13 @@ settings get secure screensaver_components
 
 Ask which city to use as well. The app starts with Mumbai; the City button on its own screen changes it.
 
+Building for a TV that isn't this fork owner's? Set `festival_url` in
+`app/src/main/res/values/config.xml` to the person's own fork, or leave it empty to stay offline. Left as it
+is, the app downloads this fork's `marathi.txt` and replaces the choices the person just made.
+
+For the fork owner's own TV, new choices need no rebuild: run `make.py`, then commit and push
+`marathi.txt` once they agree. The TV picks it up within about a week.
+
 ## What is where
 
 | Path | What it is |
@@ -59,8 +66,9 @@ Ask which city to use as well. The app starts with Mumbai; the City button on it
 - Never guess a date. Take it from a published Marathi calendar or the state's official holiday list,
   check it against a second source, and say which you used.
 - `bank` holds officially announced days only. Maharashtra announces each year's list the December before.
-- `picks.json` never changes the suggestions in `holidays.json`. Before opening a pull request, move
+- `picks.json` never changes the suggestions in `holidays.json`. In this fork `marathi.txt` carries
+  the owner's choices. For a pull request to CleanYourTV, work on the `marathi-panchang` branch, move
   `picks.json` aside and run `make.py`, so that the shipped file carries the suggestions.
-- Keep the app free of permissions, and light enough for a TV with 1 GB of RAM.
+- `INTERNET`, for the festival file, is the only permission. Ask for no more, and stay light enough for a TV with 1 GB of RAM.
 - To check a date on the TV, open the scene for it (dates and times are the chosen default city's):
   `am start -n io.github.abhaymhatre.marathipanchang/.PanchangActivity --es preview 2027-04-07T08:30`

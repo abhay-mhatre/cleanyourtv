@@ -12,7 +12,10 @@ Shalivahan Shaka year, date and time in Marathi, and counts down to the festival
 - **Bank holidays:** marked "बँक सुट्टी", from Maharashtra's official list for 2027.
 - **A card for Home:** opens the day's panchang in Marathi, a month grid, and a choice of 44 cities.
 
-Everything is worked out or stored on the TV, so it needs no network.
+The panchang is worked out on the TV. This fork's version also looks for a newer festival file about once
+a week, so dates and choices can change without reinstalling the app. The
+[version offered to CleanYourTV](https://github.com/abhay-mhatre/cleanyourtv/tree/marathi-panchang/addons/marathi-panchang)
+is the same without the download.
 
 ## Choose your festivals
 
@@ -25,6 +28,11 @@ python3 holidays/make.py
 ```
 
 Then build. Without a `picks.json` the suggested choices are used.
+
+**Building this for your own TV?** `marathi.txt` in this fork carries its owner's choices, and the app
+downloads it. First set `festival_url` in
+[`config.xml`](app/src/main/res/values/config.xml) to the same file in your own fork, or leave it empty to
+stay offline. Otherwise the download replaces your choices.
 
 If an AI assistant is doing this for you, it reads [`AGENTS.md`](AGENTS.md), which tells it to offer you
 this page before it changes anything. [`CLAUDE.md`](CLAUDE.md) and [`GEMINI.md`](GEMINI.md) point to the
@@ -53,8 +61,11 @@ Before removing the app, put the old value back with the same `settings put` com
 
 ## Permissions
 
-None. There is no network access, no background service and no telemetry. The screensaver service runs only
-while Android shows the screensaver.
+- `INTERNET`: fetches the festival file from the `festival_url` in `config.xml` about once a week, while
+  the screensaver is showing. It sends nothing. A failed or damaged download is ignored, and the last good
+  copy stays in use.
+
+There is no telemetry. The screensaver service runs only while Android shows the screensaver.
 
 ## Where the dates come from
 

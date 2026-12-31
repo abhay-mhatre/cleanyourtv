@@ -1,0 +1,5 @@
+<resources>
+    <!-- Where the TV looks for a newer festival file, about once a week. This file carries one
+         household's choices: put your own fork's address here, or leave it empty to stay offline. -->
+    <string name="festival_url" translatable="false">https://raw.githubusercontent.com/abhay-mhatre/cleanyourtv/main/addons/marathi-panchang/app/src/main/assets/marathi.txt</string>
+</resources>
