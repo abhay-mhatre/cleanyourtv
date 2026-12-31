@@ -39,7 +39,7 @@ person, so it can be put back:
 settings get secure screensaver_components
 ```
 
-Ask which city to use as well. The app starts with Mumbai; the City button on its own screen changes it.
+Ask which city to use as well. The app starts with Mumbai; OK, then शहर, on its own screen changes it.
 
 Building for a TV that isn't this fork owner's? Set `festival_url` in
 `app/src/main/res/values/config.xml` to the person's own fork, or leave it empty to stay offline. Left as it
